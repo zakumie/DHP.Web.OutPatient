@@ -1,0 +1,25 @@
+@import '../../scss/colors';
+
+.icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.small {
+    width: 14px;
+    height: 14px;
+}
+
+.medium {
+    width: 16px;
+    height: 16px;
+}
+
+.active {
+    color: $stratification-stable;
+}
+
+.inactive {
+    color: $gray;
+}

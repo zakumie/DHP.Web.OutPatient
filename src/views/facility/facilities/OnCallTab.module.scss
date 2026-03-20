@@ -1,0 +1,318 @@
+@import '../../../scss/colors';
+
+// Mixins
+@mixin flex-center {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+@mixin flex-column($gap: 4px) {
+    display: flex;
+    flex-direction: column;
+    gap: $gap;
+}
+
+@mixin flex-row($gap: 8px) {
+    display: flex;
+    align-items: center;
+    gap: $gap;
+}
+
+@mixin small-label {
+    font-size: 10px;
+    color: $label;
+    font-weight: 400;
+}
+
+@mixin standard-label($disabled: false) {
+    font-size: 12px;
+    font-weight: 400;
+    color: if($disabled, $gray, #000);
+}
+
+@mixin input-base {
+    font-size: 12px;
+    border-radius: 4px;
+    border: 1px solid $stroke-stroke-primary;
+    background-color: #fff;
+}
+
+@mixin link-style($color) {
+    color: $color;
+    font-size: 10px;
+    cursor: pointer;
+
+    &:hover {
+        text-decoration: underline;
+    }
+}
+
+@mixin fixed-width-control($width: 220px) {
+    @include flex-column;
+    width: $width;
+    flex-shrink: 0;
+}
+
+@mixin toggle-section($width) {
+    @include flex-row;
+    width: $width;
+    flex-shrink: 0;
+}
+
+.onCallTab {
+    padding: 16px 0;
+}
+
+// Loading and error states
+.loadingContainer,
+.errorContainer {
+    @include flex-center;
+    min-height: 200px;
+}
+
+.errorMessage {
+    color: $stratification-critical;
+    font-size: 14px;
+}
+
+// Main setting rows
+.settingRow {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    padding: 12px 0;
+    border-bottom: 1px solid $stroke-disabled;
+}
+
+.settingInfo {
+    @include flex-column;
+    flex: 1;
+}
+
+.settingTitle {
+    font-size: 14px;
+    font-weight: 600;
+    color: #000;
+    line-height: 1.4;
+}
+
+.settingTitleWithIcon {
+    @include flex-row(4px);
+}
+
+.settingDescription {
+    font-size: 12px;
+    font-weight: 400;
+    color: $label;
+    line-height: 1.4;
+}
+
+// Phone number control
+.phoneControl {
+    @include fixed-width-control;
+}
+
+.inputHeader {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.inputLabel,
+.scheduleHeaderLabel {
+    @include small-label;
+}
+
+.removeLink {
+    @include link-style($stratification-critical);
+}
+
+.requestLink {
+    @include link-style($main-active-primary);
+}
+
+.phoneDisplay {
+    @include input-base;
+    width: 100%;
+    height: 32px;
+    padding: 6px 10px;
+    display: flex;
+    align-items: center;
+    font-size: 12px;
+    color: #000;
+    background-color: #f8f9fa;
+}
+
+.phonePlaceholder {
+    color: $gray;
+}
+
+// Toggle control
+.toggleControl {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 8px;
+}
+
+// Info icon for disabled states
+.infoIcon {
+    color: $graphs-light-yellow;
+    font-size: 18px;
+    cursor: help;
+}
+
+// Message control
+.messageControl {
+    @include fixed-width-control;
+}
+
+.messageTextarea {
+    @include input-base;
+    padding: 8px 10px;
+    resize: none;
+    min-height: 80px;
+}
+
+// Schedule container
+.scheduleContainer {
+    padding: 12px 0;
+    border-bottom: 1px solid $stroke-disabled;
+}
+
+.scheduleDisabled {
+    opacity: 0.5;
+    pointer-events: none;
+}
+
+.scheduleHeader {
+    @include flex-row;
+    margin-bottom: 8px;
+    justify-content: center;
+    width: 100%;
+    max-width: 620px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.scheduleSection {
+    @include flex-column(8px);
+    align-items: center;
+}
+
+// Day row layout
+.dayRow {
+    @include flex-row;
+    min-height: 36px;
+    width: 100%;
+    max-width: 620px;
+}
+
+.dayToggleSection {
+    @include toggle-section(120px);
+}
+
+.hrToggleSection {
+    @include toggle-section(70px);
+}
+
+.daySwitch,
+.hrSwitch {
+    margin: 0;
+}
+
+.dayLabel,
+.hrLabel {
+    @include standard-label;
+}
+
+.dayLabelDisabled,
+.hrLabelDisabled {
+    color: $gray;
+}
+
+.timeFieldsSection {
+    display: flex;
+    gap: 12px;
+    flex: 1;
+}
+
+.timeFieldsDisabled {
+    opacity: 0.4;
+    pointer-events: none;
+}
+
+.timePickerWrapper {
+    flex: 1;
+    max-width: 200px;
+}
+
+.timePicker {
+    width: 100%;
+
+    :global(.MuiInputBase-root) {
+        height: 36px;
+        font-size: 12px;
+        background-color: #fff;
+        
+        input {
+            padding: 8px 0 8px 4px;
+            text-align: right;
+        }
+    }
+
+    :global(.MuiOutlinedInput-notchedOutline) {
+        border: 1px solid $stroke-stroke-primary;
+        border-radius: 4px;
+    }
+
+    :global(.MuiInputAdornment-root) {
+        margin-left: 0;
+    }
+}
+
+.timeLabel {
+    @include small-label;
+    padding-left: 8px;
+    padding-right: 4px;
+    white-space: nowrap;
+}
+
+// Disabled link style
+.disabledLink {
+    color: $gray;
+    font-size: 10px;
+    cursor: not-allowed;
+    pointer-events: none;
+    opacity: 0.6;
+}
+
+// Button spinner for loading states
+.buttonSpinner {
+    width: 12px;
+    height: 12px;
+    margin-right: 6px;
+}
+
+// Override CoreUI switch to match design
+:global(.form-switch) {
+    padding-left: 0;
+    
+    :global(.form-check-input) {
+        width: 36px;
+        height: 20px;
+        margin-left: 0;
+        background-color: #ccc;
+        border: none;
+        cursor: pointer;
+        
+        &:checked {
+            background-color: $main-active-primary;
+        }
+        
+        &:focus {
+            box-shadow: none;
+        }
+    }
+}

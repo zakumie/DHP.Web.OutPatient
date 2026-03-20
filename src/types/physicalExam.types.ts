@@ -1,0 +1,20 @@
+export interface PhysicalExams {
+    id: string;
+    encounterId: string;
+    general: string | null;
+    heent: string | null;
+    neck: string | null;
+    lymphNodes: string | null;
+    cardiovascular: string | null;
+    respiratory: string | null;
+    gastrointestinal: string | null;
+    extremities: string | null;
+    integumentary: string | null;
+    musculoskeletal: string | null;
+    neurologic: string | null;
+    psychiatric: string | null;
+    genitourinary: string | null;
+    rectal: string | null;
+    chestWall: string | null;
+    back: string | null;
+};

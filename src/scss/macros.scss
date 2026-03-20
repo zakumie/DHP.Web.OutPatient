@@ -1,0 +1,24 @@
+@import "colors";
+
+.ros-pe-input {
+    width: calc(100% - 10px);
+    resize: none;
+}
+
+.macro-text-area {
+    width: calc(100% - 10px);
+    resize: none;
+    border: 1px solid rgb(213, 216, 222);
+    border-radius: 4px;
+    padding: 4px;
+    outline: none;
+    transition: ease-in-out 0.2s;
+    &:focus {
+        outline: 1px solid $main-active-primary;
+        border: 1px solid $main-active-primary;
+    }
+    &.error {
+        outline: 1px solid $stratification-critical;
+        border: 1px solid $stratification-critical;
+    }
+}

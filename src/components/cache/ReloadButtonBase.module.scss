@@ -1,0 +1,56 @@
+.reloadButton {
+    font-size: 13px;
+    display: inline-flex;
+    align-items: center;
+    padding: 5px 0px 5px 5px;
+
+    .refreshIcon {
+        cursor: pointer;
+        background-color: #f5f5f5;
+        border-radius: 20px;
+        border: 1px solid #b1b7c1;
+        margin-right: 2px;
+        width: 20px;
+        height: 20px;
+        color: #b1b1b1;
+    }
+
+    .refreshIcon:hover {
+        color: #1976d2;
+    }
+
+    // Variants - these use kebab-case to match existing usage in the codebase
+    &:global(.reload-button-organization-scheduler) {
+        padding: 8px 0px 0px 5px;
+    }
+
+    &:global(.reload-button-physician-schedule) {
+        padding: 5px 0px 0px 15px;
+    }
+
+    &:global(.reload-button-encounter),
+    &:global(.reload-button-patient) {
+        padding-left: 0px;
+    }
+
+    &:global(.reload-button-encounter) + :global(.row-container),
+    &:global(.reload-button-patient) + :global(.row-container) {
+        padding-top: 0px;
+    }
+
+    &:global(.reload-button-patient-list) {
+        position: absolute;
+        top: 25px;
+    }
+}
+
+:global {
+    .wrapper-reload-button-patient-chart {
+        padding-left: 0px;
+    }
+
+    .wrapper-not-reload-button-patient-chart {
+        padding-bottom: 0px;
+        padding-left: 0px;
+    }
+}

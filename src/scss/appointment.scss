@@ -1,0 +1,125 @@
+.search-patient div:first-of-type {
+    display: contents !important;
+}
+
+.menu {
+    position: absolute;
+    box-sizing: border-box;
+    width: 100%;
+    border: 1px solid #cccccc;
+}
+
+.item {
+    cursor: pointer;
+}
+
+.item-highlighted {
+    background-color: #EBEDEF;
+}
+
+.icon_delete {
+    margin-left: 5px;
+    cursor: pointer;
+}
+
+.appointment-card .modal-dialog {
+    max-width: 550px !important;
+}
+
+.appointment-card .form-label {
+    width: 100%;
+}
+
+.appointment-card .patient-org-name {
+    font-size: 12px;
+}
+
+.appointment-card .patient-items {
+    font-style: italic;
+    color: #66669D;
+    margin-left: 5px;
+}
+
+.recur-container {
+    padding-left: 8px;
+}
+
+.recur-type {
+    margin-top: 0px;
+}
+
+.recur-every-input {
+    width: 40px;
+    height: 30px;
+    display: inline-block;
+}
+
+.appointment-card .card-header {
+    text-align: center;
+}
+
+.appointment-card .modal-header {
+    align-items: top;
+}
+
+.appointment-card .modal-header h5 {
+    width: 100%;
+}
+
+.telelink-url {
+    cursor: pointer;
+    color: blue;
+}
+
+.event-green {
+    background-color: green !important;
+    color: white;
+}
+
+.event-yellow {
+    background-color: yellow !important;
+    border-color: yellow;
+}
+
+.event-yellow i {
+    color: #808080;
+}
+
+.calendar-control {
+    height: 320px;
+}
+
+.calendar-patient-list {
+    max-height: 342px;
+    margin-bottom: 16px;
+}
+
+.dashboard-appointment-item {
+    background-color: #F5F5F4;
+    margin-bottom: 2px;
+    padding: 5px 12px;
+    border-radius: 5px
+}
+
+.text-ellipsis {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.dashboard-appointment-text {
+    font-size: 0.75rem;
+    font-weight: bold;
+}
+
+.vertical-scroll {
+    overflow-y: scroll;
+}
+
+.remove-top {
+    margin-top: 0px;
+}
+
+.patient-search-container {
+    margin-bottom: 15px;
+}

@@ -1,0 +1,275 @@
+@import "colors";
+
+.table-item-action {
+    text-align: right;
+}
+
+.table-item-action button {
+    margin-left: 10px;
+}
+
+.add-patient-dob {
+    width: 100%;
+    margin-bottom: 5px;
+}
+
+.header-add-new {
+    float: right;
+}
+
+.contact-form .modal-content {
+    width: 800px;
+}
+
+.person-image {
+    width: 100%;
+}
+
+.patient-header {
+    padding-top: 20px;
+}
+
+.primary-care-provider-underline {
+    padding-top: 12px;
+}
+
+.pop-lookup {
+    height: 57px;
+}
+
+.search-pcp {
+    margin-top: 10px;
+}
+
+.languagePreferredName>div {
+    width: 100%;
+}
+
+.grid-item .form-label {
+    opacity: 0.85;
+    font-size: 14px;
+    margin-right: 5px;
+    margin-bottom: 0px;
+}
+
+.grid-item .grid-address-phone .form-label {
+    width: 100%;
+}
+
+.grid-item .form-text {
+    color: black;
+    font-size: 14px;
+}
+
+.grid-header-line {
+    margin-top: 5px;
+}
+
+.grid-address-phone {
+    margin-top: 10px;
+}
+
+.mh30rem {
+    position: relative;
+}
+
+.mh30rem>.header-add-new {
+    position: absolute;
+    right: 0px;
+    top: -30px;
+}
+
+.editImage {
+    position: absolute;
+    right: 0;
+    bottom: -20px;
+    color: #4472C4;
+    text-decoration: underline;
+    padding-bottom: 4px;
+    font-size: 12px;
+}
+
+.npi-address {
+    width: 230px;
+}
+
+.grid-header-line .nav-underline {
+    border-bottom-width: 1px !important;
+}
+
+label.Mui-focused,
+.MuiFormLabel-filled {
+    top: 10px !important;
+}
+
+.MuiTextField-root {
+    width: 100% !important;
+    border-radius: 5px;
+    background-color: white !important;
+    height: 46px;
+    label {
+        margin-top: 1px !important;
+        font-size: 10pt !important;
+    }
+    input {
+        margin-top: 5px !important;
+        font-size: 10pt !important;
+    }
+    fieldset {
+        border:solid 1px #b1b7c1;        
+        font-size: 10pt !important;
+    }
+}
+
+.MuiTextField-root .MuiOutlinedInput-root {
+    height: 44px !important;
+    margin-top: 4px;
+}
+
+.time-picker-height-28 {
+    .MuiOutlinedInput-root {
+        height: 28px !important;
+        input {
+            margin-top: -4px !important;
+        }
+        button {
+            margin-top: -4px;
+        }
+    }
+}
+
+.MuiOutlinedInput-root .MuiAutocomplete-input {
+    padding: 0.5px 4px 7.5px 6px;
+}
+
+.message-error {
+    display: block !important;
+}
+
+.pointer {
+    cursor: pointer;
+}
+
+.calendar-header {
+    text-align: center;
+    font-weight: bold;
+    padding: 1rem;
+    border-top-left-radius: 15px;
+    border-top-right-radius: 15px;
+}
+
+.general-calendar-header {
+    @extend .calendar-header;
+    background-color: #F7F7F7;
+}
+
+.purple-calendar-header {
+    @extend .calendar-header;
+    background-color: #997FFA;
+}
+
+.green-calendar-header {
+    @extend .calendar-header;
+    background-color: #33D9B3;
+}
+
+.blue-one-calendar-header {
+    @extend .calendar-header;
+    background-color: #13B1DC;
+}
+
+.show-all-appointment {
+    text-align: center;
+    color: #4A7492;
+    cursor: pointer;
+}
+
+.div-disabled {
+    pointer-events: none;
+}
+
+.calendar-widget{
+    width: 100% !important;
+}
+
+.autocomplete {
+    input {
+        margin-top: 8px !important;
+    }
+}
+
+.npi-lookup {
+    background-color: #FDC787;
+    box-shadow: 5px 5px 10px 0 rgb(0, 0, 0, .25) !important;
+}
+
+.form-check-input:checked {
+    background-color: $main-active-primary;
+    color: $main-active-primary;
+}
+
+.edit-btn {
+    --cui-btn-border-color: #37a2f6;
+    color: #37a2f6;
+    box-shadow: 5px 5px 10px 0 rgb(0, 0, 0, .25);
+    &:hover {
+        --cui-btn-border-color: #37a2f6;
+        background-color: #37a2f6;
+        color: white;
+    }
+}
+
+.delete-btn {
+    box-shadow: 5px 5px 10px 0 rgb(0, 0, 0, .25) !important;
+}
+
+.patient-grid {
+    table {
+        --cui-table-striped-bg: rgba(44, 56, 74, 0.03);
+    }
+}
+.width-auto {
+    width: auto;
+}
+
+.btn-action-add-default {
+    background-color: white !important;
+    border-color: #107DAC !important;
+    color: #107DAC !important;
+}
+
+.btn-action-add-active {
+    color: white !important;
+    border-color: #107DAC !important;
+    background-color: #107DAC !important;
+}
+
+.btn-action-add-active , .btn-action-add-default { 
+    padding: 0px 6px 0px 6px !important;
+    margin: 0px !important;
+    font-size: 9pt;
+    height: 18px !important;
+}
+
+.btn-action-inactive {
+    cursor: not-allowed !important;
+    opacity: .8 !important;
+    background-color: white !important;
+    border-color: #B1B1B1 !important;
+    color: #B1B1B1 !important;
+}
+
+.subjective-objective-container .progress-note-tabs button {
+    font-size: 14px !important;
+}
+
+.pn-card {
+    box-shadow: none !important;
+    border-bottom: 2px solid #d0ddea !important;
+    border-radius: 0  !important;
+}
+.multi-race-icon {
+    height: 21px;
+    margin-top: 10px;
+    cursor: pointer;
+}

@@ -1,0 +1,12 @@
+@import "colors";
+
+.condition-detection-tabs {
+    .MuiTab-root {
+        color: $label;
+        font-family: 'roboto-bold';
+        text-transform: capitalize;
+    }
+    .Mui-selected, .MuiTabs-indicator {
+        color: $main-active-primary !important;
+    }
+}

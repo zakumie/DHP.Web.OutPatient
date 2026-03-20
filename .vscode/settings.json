@@ -1,0 +1,9 @@
+{
+    "files.exclude": {
+        "out": true,
+        "**/*.js": {"when": "$(basename).ts", },
+        "**/**.js": { "when": "$(basename).tsx" }
+    },
+    "deepscan.ignoreConfirmWarning": true,
+    "deepscan.enable": true
+}

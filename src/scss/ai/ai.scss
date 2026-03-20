@@ -1,0 +1,63 @@
+@import "../colors";
+
+.ai-favorite-prompt {
+    display: flex;
+    border-radius: 10px;
+    border: 1px solid $dark-gray;
+    padding: 4px 8px;
+    justify-content: space-between;
+    transition: ease-in-out 200ms;
+    cursor: pointer;
+    &:hover {
+        background-color: #E1E1E1;
+    }
+}
+
+.ai-favorite-prompt-delete-icon {
+    width: 14px !important;
+    height: 14px !important;
+    color: $graphs-red;
+    &:hover {
+        color: #FF9282;
+    }
+}
+
+.ai-favorite-prompt-expand-icon {
+    width: 14px !important;
+    height: 14px !important;
+    color: $label;
+    &:hover {
+        color: #A8B2C7;
+    }
+}
+
+.ai-favorite-prompt-pagination {
+    .Mui-selected {
+        color: $main-active-primary;
+        border: 1px solid $main-active-primary;
+        background-color: white !important;
+    }
+}
+
+.ai-menu-item {
+    font-family: "roboto-regular" !important;
+    font-size: 12px !important;
+    &.Mui-selected {
+        color: $main-active-primary;
+        font-weight: 600;
+        background-color: $tags-blue-active-bg !important;
+    }
+}
+
+.ai-favorite-prompt-column {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding: 12px 6px;
+    overflow-y: scroll;
+    height: 82%;
+    &.expanded {
+        height: 86%;
+    }
+    // height: parentIsExpanded ? "86%" : "82%" }}>
+}

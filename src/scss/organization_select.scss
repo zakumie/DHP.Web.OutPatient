@@ -1,0 +1,27 @@
+.organization-select-header {
+    background-image: url('data:image/jpeg;base64,/9j/4AAQSkZJRgABAQEAYABgAAD/2wBDAAoHBwkHBgoJCAkLCwoMDxkQDw4ODx4WFxIZJCAmJSMgIyIoLTkwKCo2KyIjMkQyNjs9QEBAJjBGS0U+Sjk/QD3/2wBDAQsLCw8NDx0QEB09KSMpPT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT3/wAARCABQAFADASIAAhEBAxEB/8QAHwAAAQUBAQEBAQEAAAAAAAAAAAECAwQFBgcICQoL/8QAtRAAAgEDAwIEAwUFBAQAAAF9AQIDAAQRBRIhMUEGE1FhByJxFDKBkaEII0KxwRVS0fAkM2JyggkKFhcYGRolJicoKSo0NTY3ODk6Q0RFRkdISUpTVFVWV1hZWmNkZWZnaGlqc3R1dnd4eXqDhIWGh4iJipKTlJWWl5iZmqKjpKWmp6ipqrKztLW2t7i5usLDxMXGx8jJytLT1NXW19jZ2uHi4+Tl5ufo6erx8vP09fb3+Pn6/8QAHwEAAwEBAQEBAQEBAQAAAAAAAAECAwQFBgcICQoL/8QAtREAAgECBAQDBAcFBAQAAQJ3AAECAxEEBSExBhJBUQdhcRMiMoEIFEKRobHBCSMzUvAVYnLRChYkNOEl8RcYGRomJygpKjU2Nzg5OkNERUZHSElKU1RVVldYWVpjZGVmZ2hpanN0dXZ3eHl6goOEhYaHiImKkpOUlZaXmJmaoqOkpaanqKmqsrO0tba3uLm6wsPExcbHyMnK0tPU1dbX2Nna4uPk5ebn6Onq8vP09fb3+Pn6/9oADAMBAAIRAxEAPwD2SiiigAooooAKKKKACiiigAooooA8b+IvxY1bR/Es+k6IIYEtCFkmeMOzsQCcZ4AGcdO1cl/wuTxh/wA/8P8A4DR/4V3XxX+GkmrvLr+iIz3oUfabZeTMAMbk/wBoAcjuBxz18MoA7n/hcnjD/n/h/wDAaP8Awo/4XJ4w/wCf+H/wGj/wrhqKAO5/4XJ4w/5/4f8AwGj/AMKP+FyeMP8An/h/8Bo/8K4aigDuf+FyeMP+f+H/AMBo/wDCj/hcnjD/AJ/4f/AaP/CuGooA7n/hcnjD/n/h/wDAaP8Awre8G/GLWrjxHaWWtGG5tbuVYdyxBGjLHAIx1GTyDXlFev8Awn+Gckk1t4j1qMpGhEtlbsMFz1EjegHUDv16YyAe1V5N8Ufhb/aHna54fg/0vl7m1Qf671dB/e9R/F1HPX1migD42or3H4o/C3+0fO1zw/D/AKZy9zaoP9d6ug/v+o/i7c9fDulABRRRQAUUV678Lvhb9r8nXfEMH+j8Pa2jj/WejuP7voO/U8dQBPhb8Lftnk674hg/0fh7W0cf630dx/d9B36njr7bRRQAtFFFACV5R8Ufhb/aXna54fh/0zl7m1Qf6/1dB/f9R/F9evq9FAHxsRg4PWivePiP8Jv7duG1bw8sUV85zcW5O1Zj/eB6BvXsevBzmh8P/g7LZ3q6j4pjiJiOYbIMHBb+85HBA9BnPf0IBT+F3wt+1eTrviGD9xw9raSD/WejuP7voO/U8dfbKKKAFooooAKKKKACiiigAooooAKKKKACiiigD//Z');
+}
+
+.organization-select > .form-select {
+    background-position: right !important;
+    padding: 0 1.375rem 0 0 !important;
+}
+
+.organization-select {
+    select {
+        text-align-last: right;
+    }
+    option {
+        direction: rtl;
+    }
+}
+
+.appointment-select > .form-select {
+    background-position: right !important;
+}
+
+.appointment-select {
+    select {
+        text-align-last: right;
+    }
+}

@@ -1,0 +1,48 @@
+@import "./colors";
+
+.intelligent-query-input {
+    border: 1px solid #787880;
+    outline: none;
+    &:focus {
+        outline: 1px solid $main-active-primary;
+        border: 1px solid $main-active-primary;
+    }
+}
+
+.intelligent-query-feedback-input {
+    border: 1px solid #D5D8DE;
+    outline: none;
+    &:focus {
+        outline: 1px solid $main-active-primary;
+        border: 1px solid $main-active-primary;
+    }
+}
+
+.intelligent-query-search-btn {
+    background-color: #051923;
+    &:hover {
+        background-color: #0D3A50;
+    }
+}
+
+.expanded-query-tag {
+    background-color: #E5E5EA;
+    padding: 8px;
+    border-radius: 8px;
+    color: #5B697E;
+    width: fit-content;
+}
+
+.query-table-cell {
+    height: 40px;
+    padding-left: 8px;
+    line-height: 40px;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+    &.clickable {
+        cursor: pointer;
+        text-decoration: underline;
+        color: $main-active-primary;
+    }
+}

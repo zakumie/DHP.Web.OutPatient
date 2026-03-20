@@ -1,0 +1,37 @@
+@import "colors";
+
+.select-dropdown {
+    padding: 8px 10px;
+    border: 1px solid $stroke-stroke-primary;
+    border-radius: 4px;
+    transition: ease-in-out 0.3s;
+    &:active, &:focus {
+        border: 1px solid $main-active-primary;
+        box-shadow: none;
+    }
+}
+
+.input-field-tag {
+    padding: 6px 8px;
+    background-color: #F5F7FA;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    border-radius: 6px;
+    max-width: 120px;
+}
+
+.modal-tabs {
+    width: 100%;
+    .MuiTabs-flexContainer {
+        justify-content: center;
+    }
+    .MuiTab-root {
+        text-transform: none;
+        font-family: "roboto-regular";
+        color: $label;
+    }
+    .Mui-selected {
+        font-weight: bold;
+    }
+}

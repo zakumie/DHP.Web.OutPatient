@@ -1,0 +1,61 @@
+@import "colors";
+
+.data-lookup-feedback-input {
+    border: 1px solid #D5D8DE;
+    outline: none;
+    &:focus {
+        outline: 1px solid $main-active-primary;
+        border: 1px solid $main-active-primary;
+    }
+}
+
+.data-lookup-message {
+    position: relative;
+}
+
+.data-lookup-textbox {
+    border: 1px solid gray;
+    &.expanded {
+        height: auto;
+    }
+    &.collapsed {
+        height: 32px;
+        overflow: hidden;
+    }
+}
+
+.data-lookup-icon {
+    padding-top: 2px;
+}
+
+.data-lookup-headline {
+    padding-top: 4px;
+    color: $black;
+}
+
+.data-lookup-text {
+    padding-top: 3px;
+    textarea {
+        color: #2c384a;
+        resize: none;
+        outline: none;
+        box-shadow: none;
+        border-color: transparent;
+        background-color: transparent;
+    }
+}
+
+.data-lookup-action {
+    min-width: 32px;
+    img {
+        margin: 3px;
+        width: 18px;
+        height: 18px;
+    }
+}
+
+.data-lookup-expand {
+    span {
+        color: $black-100;
+    }
+}

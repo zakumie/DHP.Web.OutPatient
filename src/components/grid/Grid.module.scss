@@ -1,0 +1,56 @@
+$hover-background-color: #e2e5ea;
+$striped-background-color: #e9ebed;
+$expanded-border-color: #a9c6d0;
+$separator-border-color: rgba(0, 0, 0, 0.08);
+
+.expandableGrid {
+    position: relative;
+}
+
+/* Striped row background via CSS class */
+.expandableGrid :global(.striped-row) {
+    background-color: $striped-background-color;
+}
+
+/* JS-driven hover: unified highlight for parent row + expanded content */
+.expandableGrid :global(.hovered-row) {
+    background-color: $hover-background-color !important;
+}
+
+/* Prevent nested tables inside expanded content from inheriting hover styles */
+.expandableGrid :global(.expanded-content) :global(.table) :global(tr) {
+    background-color: transparent !important;
+}
+
+/* Expanded content styling */
+.expandableGrid :global(.expanded-content) {
+    margin: 0 0 0 10px;
+    padding: 1rem;
+    border-left: 2px solid $expanded-border-color;
+    min-height: 60px;
+}
+
+/* Expanded parent row styling - remove bottom border to connect seamlessly */
+.expandableGrid :global(.expanded-parent-row) {
+    position: relative;
+}
+
+.expandableGrid :global(.expanded-parent-row) td {
+    border-bottom: none !important;
+}
+
+/* Remove borders and gaps from expanded content rows */
+.expandableGrid :global(.table) tbody tr td[colspan] {
+    border-top: none !important;
+    padding: 0 !important;
+}
+
+/* Ensure expanded content row is transparent so .hovered-row on the inner div shows through */
+.expandableGrid :global(tr:has([colspan])) {
+    background-color: transparent !important;
+}
+
+/* Add visual separation between different table sections */
+.expandableGrid :global(.table) tbody tr:not([style*="background-color"]) + tr[style*="background-color"] {
+    border-top: 1px solid $separator-border-color;
+}

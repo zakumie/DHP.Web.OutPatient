@@ -1,0 +1,73 @@
+@import "colors";
+
+.primary-button {
+    background-color: $background-dark-primary;
+    font-weight: 600;
+    font-size: 14px;
+    border-radius: 6px;
+    border: none;
+    outline: none;
+    color: white;
+    padding: 8px 12px;
+    &:not(:disabled):hover {
+        background-color: #0D3A50;
+        color: white;
+    }
+    &:active, &:focus {
+        background-color: $main-active-primary;
+        color: white;
+        font-weight: bold;
+    }
+    &:disabled {
+        background-color: #A6B1C8;
+        cursor: default;
+        color: white !important;
+    }
+}
+
+.secondary-button {
+    background-color: $background-filter-background;
+    font-weight: 600;
+    border-radius: 6px;
+    color: $background-dark-primary;
+    padding: 6px 10px;
+    border: 1px solid $stroke-stroke-primary;
+    cursor: pointer;
+    &:not(:disabled):hover {
+        color: #0D3A50;
+        background-color: $background-light-hover;
+    }
+    &:not(:disabled):active, &:not(:disabled):focus {
+        background-color: $background-white-background;
+        color: $main-active-primary;
+        border: 1px solid $main-active-primary;
+        font-weight: bold;
+    }
+    &:disabled {
+        background-color: $background-filter-background;
+        color: $label;
+        border: 1px solid $stroke-disabled;
+        font-weight: 400;
+        svg{
+            color: inherit !important;
+        }
+        cursor: inherit;
+    }
+}
+
+.tertiary-button {
+    background-color: white;
+    font-weight: 600;
+    font-size: 14px;
+    border: none;
+    color: $background-dark-primary;
+    padding: 8px 12px;
+    font-size: 14px;
+    &:hover {
+        color: #0D3A50;
+    }
+    &:active, &:focus {
+        color: $main-active-primary;
+        font-weight: bold;
+    }
+}

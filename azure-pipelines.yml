@@ -1,0 +1,53 @@
+# Node.js with React
+# Build a Node.js project that uses React.
+# Add steps that analyze code, save build artifacts, deploy, and more:
+# https://docs.microsoft.com/azure/devops/pipelines/languages/javascript
+
+trigger:
+- master
+
+pool:
+  vmImage: ubuntu-latest
+
+steps:
+
+- task: CmdLine@2
+  inputs: 
+    script: |
+          pushd public
+          mv index.pipeline.html index.html    
+          popd
+  displayName: 'Replace index.html for transformation'
+
+- script: |
+    echo "Updating Version.json with Build number: $(Build.BuildNumber)"
+    jq --arg buildNumber "$(Build.BuildNumber)" '.version = $buildNumber' public/Version.json > tmp.$$.json && mv tmp.$$.json public/Version.json
+  displayName: 'Update Version.json with Build number'
+
+- task: NodeTool@0
+  inputs:
+    versionSpec: '16.x'
+  displayName: 'Install Node.js'
+
+- script: |
+    npm install
+    npm run build
+  displayName: 'npm install and build'
+
+- task: CopyFiles@2
+  inputs:
+    targetFolder: '$(Build.ArtifactStagingDirectory)' 
+    SourceFolder: 'build'
+    
+- task: ArchiveFiles@2
+  inputs:
+    rootFolderOrFile: '$(Build.ArtifactStagingDirectory)'
+    includeRootFolder: false
+    archiveType: 'zip'
+    archiveFile: '$(Build.ArtifactStagingDirectory)/$(Build.BuildId).zip'
+    replaceExistingArchive: true
+  
+- task: PublishPipelineArtifact@0
+  inputs:
+    targetPath: '$(Build.ArtifactStagingDirectory)/$(Build.BuildId).zip'
+    ArtifactName: 'drop'

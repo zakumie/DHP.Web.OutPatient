@@ -1,0 +1,29 @@
+// ────────────────────────────────────────────────────────────────
+// On-Call Status Colors — shared semantic tokens
+// Used by StatusTimeline, IncidentStatusRow, and any future
+// component that renders on-call provider status visuals.
+// ────────────────────────────────────────────────────────────────
+@import 'colors';
+
+// ── Responded / Closed (green) ──
+$oncall-status-responded:    $stratification-stable;   // text, dots, labels
+$oncall-status-responded-bg: #E6F5E6;                  // badge background
+
+// ── Notified (blue) ──
+$oncall-status-notified:    $main-active-primary;      // badge text
+$oncall-status-notified-bg: $tags-blue-active-bg;      // badge background
+
+// ── Viewed — timeline accent (blue) ──
+$oncall-status-viewed: $main-active-primary;           // dot & label in StatusTimeline
+
+// ── Spam (muted amber) ──
+$oncall-status-spam:    #8C7A5E;                       // text, dots, labels
+$oncall-status-spam-bg: #F5EDE0;                       // badge background
+
+// ── Muted statuses: Viewed / Acknowledged / Default badges (gray) ──
+$oncall-status-muted:    $label;                       // badge text
+$oncall-status-muted-bg: $background-filter-background; // badge background
+
+// ── Neutral (timeline dots, connectors, default text) ──
+$oncall-status-neutral:      #adb5bd;                  // default dots, arrow connectors
+$oncall-status-neutral-text: #555;                     // default label text

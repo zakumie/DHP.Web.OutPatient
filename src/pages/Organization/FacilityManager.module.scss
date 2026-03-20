@@ -1,0 +1,21 @@
+@import '../../scss/colors';
+
+.onCallPhoneCell {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+}
+
+.onCallPhoneNumber {
+    font-size: 12px;
+    line-height: normal;
+    white-space: nowrap;
+}
+
+.onCallActive {
+    color: $stratification-stable;
+}
+
+.onCallInactive {
+    color: $gray;
+}

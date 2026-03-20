@@ -1,0 +1,280 @@
+@import 'scss/colors';
+
+.devTools {
+  position: fixed;
+  z-index: 9998;
+  width: 220px;
+  background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+  border-radius: 12px;
+  padding: 12px;
+  font-family: 'Roboto', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  box-shadow: 0 8px 32px rgba($black, 0.3);
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+// Position variants - offset to avoid overlapping with FloatingCallControl (340px + 24px gap)
+.bottomRight {
+  bottom: 24px;
+  right: 388px; // 340px (control width) + 24px (gap) + 24px (original margin)
+}
+
+.bottomLeft {
+  bottom: 24px;
+  left: 388px;
+}
+
+.topRight {
+  top: 24px;
+  right: 388px;
+}
+
+.topLeft {
+  top: 24px;
+  left: 388px;
+}
+
+.middle {
+  top: 50%;
+  left: 50%;
+  transform: translate(calc(-50% - 190px), -50%); // Offset left to avoid overlap with FloatingCallControl
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 12px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.badge {
+  background: linear-gradient(90deg, #ff6b6b, #feca57);
+  color: #1a1a2e;
+  font-size: 9px;
+  font-weight: 800;
+  padding: 3px 8px;
+  border-radius: 4px;
+  letter-spacing: 0.5px;
+}
+
+// Mode toggle switch
+.modeToggle {
+  display: flex;
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 4px;
+  padding: 2px;
+  cursor: pointer;
+  gap: 2px;
+
+  &:hover {
+    background: rgba(255, 255, 255, 0.15);
+  }
+}
+
+.modeOption {
+  font-size: 8px;
+  font-weight: 700;
+  color: rgba(255, 255, 255, 0.5);
+  padding: 3px 6px;
+  border-radius: 3px;
+  transition: all 0.2s ease;
+  letter-spacing: 0.3px;
+}
+
+.modeActive {
+  background: rgba(255, 255, 255, 0.2);
+  color: white;
+}
+
+// State display row
+.stateDisplay {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 12px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.stateLabel {
+  color: rgba(255, 255, 255, 0.5);
+  font-size: 10px;
+  font-weight: 600;
+}
+
+.state {
+  color: rgba(255, 255, 255, 0.8);
+  font-size: 11px;
+  font-family: 'Monaco', 'Menlo', monospace;
+  background: rgba(255, 255, 255, 0.1);
+  padding: 3px 8px;
+  border-radius: 4px;
+}
+
+.section {
+  margin-bottom: 10px;
+
+  &:last-child {
+    margin-bottom: 0;
+  }
+}
+
+.label {
+  color: rgba(255, 255, 255, 0.5);
+  font-size: 9px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  margin-bottom: 6px;
+}
+
+.row {
+  display: flex;
+  gap: 6px;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+}
+
+.button {
+  flex: 1;
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  color: white;
+  font-size: 11px;
+  font-weight: 600;
+  padding: 8px 12px;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+
+  &:hover:not(:disabled) {
+    background: rgba(255, 255, 255, 0.2);
+    border-color: rgba(255, 255, 255, 0.25);
+  }
+
+  &:active:not(:disabled) {
+    transform: scale(0.97);
+  }
+
+  &:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+  }
+}
+
+.buttonSmall {
+  padding: 6px 8px;
+  font-size: 10px;
+}
+
+.buttonReset {
+  width: 100%;
+  background: rgba($stratification-critical, 0.2);
+  border-color: rgba($stratification-critical, 0.3);
+  color: lighten($stratification-critical, 20%);
+
+  &:hover:not(:disabled) {
+    background: rgba($stratification-critical, 0.3);
+    border-color: rgba($stratification-critical, 0.4);
+  }
+}
+
+// Real call mode styles
+.phoneInput {
+  width: 100%;
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 6px;
+  padding: 10px 12px;
+  color: white;
+  font-size: 13px;
+  font-family: 'Monaco', 'Menlo', monospace;
+  outline: none;
+  transition: all 0.2s ease;
+
+  &::placeholder {
+    color: rgba(255, 255, 255, 0.4);
+  }
+
+  &:focus {
+    border-color: rgba(255, 255, 255, 0.4);
+    background: rgba(255, 255, 255, 0.15);
+  }
+
+  &:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+}
+
+.buttonCall {
+  width: 100%;
+  background: linear-gradient(135deg, #27ae60, #2ecc71);
+  border-color: rgba(46, 204, 113, 0.5);
+  color: white;
+  font-size: 12px;
+  font-weight: 700;
+
+  &:hover:not(:disabled) {
+    background: linear-gradient(135deg, #2ecc71, #58d68d);
+    border-color: rgba(46, 204, 113, 0.7);
+  }
+}
+
+.buttonHangUp {
+  width: 100%;
+  background: linear-gradient(135deg, $stratification-critical, lighten($stratification-critical, 10%));
+  border-color: rgba($stratification-critical, 0.5);
+  color: white;
+  font-size: 12px;
+  font-weight: 700;
+
+  &:hover:not(:disabled) {
+    background: linear-gradient(135deg, lighten($stratification-critical, 5%), lighten($stratification-critical, 15%));
+    border-color: rgba($stratification-critical, 0.7);
+  }
+}
+
+.realCallInfo {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px;
+  margin-top: 4px;
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 6px;
+  color: rgba(255, 255, 255, 0.5);
+  font-size: 9px;
+}
+
+.infoIcon {
+  font-size: 11px;
+}
+
+// Error display for real call mode
+.errorDisplay {
+  display: flex;
+  align-items: flex-start;
+  gap: 6px;
+  padding: 8px;
+  margin-bottom: 8px;
+  background: rgba($stratification-critical, 0.15);
+  border: 1px solid rgba($stratification-critical, 0.3);
+  border-radius: 6px;
+  color: lighten($stratification-critical, 25%);
+  font-size: 10px;
+  line-height: 1.4;
+  word-break: break-word;
+}
+
+.errorIcon {
+  flex-shrink: 0;
+  font-size: 12px;
+}

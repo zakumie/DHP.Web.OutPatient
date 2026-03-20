@@ -1,0 +1,23 @@
+@import "colors";
+
+.qrcode.modal-backdrop {
+    background: white;
+    &.show {
+        opacity: 1;
+    }
+}
+
+.qrcode-modal-tabs {
+    width: 100%;
+    .MuiTabs-flexContainer {
+        justify-content: center;
+    }
+    .MuiTab-root {
+        text-transform: none;
+        font-family: "roboto-regular";
+        color: $label;
+    }
+    .Mui-selected {
+        font-weight: bold;
+    }
+}

@@ -1,0 +1,27 @@
+/*
+ * Power BI Dashboard Styles
+ */
+
+.powerbiContainer {
+    height: calc(100vh - 88px);
+}
+
+.reportContainer {
+    height: 100%;
+    margin-left: auto;
+    margin-right: auto;
+    width: 100%;
+}
+
+.reportErrorMessage {
+    display: flex;
+    height: 100%;
+    width: 50%;
+    align-items: center;
+    justify-content: center;
+    font-weight: bold;
+    text-align: center;
+    font-size: 24px;
+    margin-left: auto;
+    margin-right: auto;
+}

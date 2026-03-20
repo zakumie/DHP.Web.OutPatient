@@ -1,0 +1,223 @@
+@import '../../scss/oncall-status-colors';
+
+
+.timeline {
+    max-width: 400px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.timelineHorizontalWrapper {
+    // width: 1px + min-width: 100% is the canonical fix for overflow-x: auto inside
+    // a table cell with table-layout: auto. Without it the <td> grows with the content
+    // so the wrapper is never narrower than its children and no scrollbar appears.
+    width: 1px;
+    min-width: 100%;
+    overflow-x: auto;
+}
+
+.timelineHorizontal {
+    max-width: none;
+    flex-direction: row;
+    align-items: stretch;
+    justify-content: center;
+    flex-wrap: nowrap;
+    min-width: max-content;
+    margin: 0 auto;
+}
+
+// Override .default-grid :not(svg, path) { font-size: 12px !important } from _custom.scss
+// Uses higher specificity: .default-grid .timeline .providerName etc.
+:global(.default-grid) {
+    .providerName {
+        font-size: 0.8125rem !important;
+        font-weight: 900 !important;
+        -webkit-text-stroke: 0.3px #000;
+    }
+    .noNotifications {
+        font-size: 0.75rem !important;
+    }
+    .statusLabel {
+        font-size: 0.75rem !important;
+    }
+    .statusTime {
+        font-size: 0.6875rem !important;
+    }
+    .escalationScope {
+        font-size: 0.5rem !important;
+    }
+}
+
+.connector {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 0.125rem 0 0 0;
+    margin-bottom: -4px; // pull circle onto next card top border
+}
+
+.arrowHead {
+    width: 0;
+    height: 0;
+    border-left: 5px solid transparent;
+    border-right: 5px solid transparent;
+    border-bottom: 6px solid #b0b7c3;
+}
+
+.arrowLine {
+    width: 2px;
+    height: 10px;
+    background-color: #b0b7c3;
+}
+
+.arrowCircle {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background-color: #b0b7c3;
+    position: relative;
+    z-index: 1;
+}
+
+.card {
+    background-color: #f5f7fa;
+    border: 1px solid #dee2e6;
+    border-radius: 8px;
+    padding: 0.25rem 0.5rem;
+    width: fit-content;
+    min-width: 200px;
+}
+
+.cardEscalated {
+    background-color: #fff8f0;
+    border-color: #f0a050;
+}
+
+.providerName {
+    font-weight: 900;
+    font-size: 0.8125rem;
+    color: #000;
+    -webkit-text-stroke: 0.3px #000;
+    margin-bottom: 0;
+    text-align: center;
+    letter-spacing: 0.01em;
+}
+
+.escalationScope {
+    font-weight: 400;
+    font-size: 0.5rem;
+    color: #666;
+    text-align: center;
+    margin-top: -1px;
+    margin-bottom: 2px;
+}
+
+.noNotifications {
+    color: $label;
+    font-style: italic;
+    font-size: 0.75rem;
+}
+
+.statusList {
+    display: flex;
+    flex-direction: column;
+    gap: 1px;
+}
+
+.statusItem {
+    display: flex;
+    align-items: center;
+    gap: 0.375rem;
+}
+
+.dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    flex-shrink: 0;
+    background-color: $oncall-status-neutral;
+}
+
+.dotResponded {
+    background-color: $oncall-status-responded;
+}
+
+.dotViewed {
+    background-color: $oncall-status-viewed;
+}
+
+.dotNotified {
+    background-color: $oncall-status-neutral;
+}
+
+.dotSpam {
+    background-color: $oncall-status-spam;
+}
+
+.dotDefault {
+    background-color: $oncall-status-neutral;
+}
+
+.statusLabel {
+    font-weight: 600;
+    font-size: 0.75rem;
+    color: $oncall-status-neutral-text;
+    min-width: 70px;
+}
+
+.labelResponded {
+    color: $oncall-status-responded;
+}
+
+.labelViewed {
+    color: $oncall-status-viewed;
+}
+
+.labelSpam {
+    color: $oncall-status-spam;
+}
+
+.labelDefault {
+    color: $oncall-status-neutral-text;
+}
+
+.statusTime {
+    font-size: 0.6875rem;
+    color: $label;
+}
+
+// ── Horizontal connector (left→right arrows) ──
+
+.connectorHorizontal {
+    flex-direction: row;
+    align-items: center;
+    padding: 0;
+    margin-bottom: 0;
+    margin-left: -4px; // pull circle onto previous card right border
+    align-self: center;
+}
+
+.arrowCircleH {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background-color: #b0b7c3;
+    position: relative;
+    z-index: 1;
+}
+
+.arrowLineH {
+    width: 10px;
+    height: 2px;
+    background-color: #b0b7c3;
+}
+
+.arrowHeadH {
+    width: 0;
+    height: 0;
+    border-top: 5px solid transparent;
+    border-bottom: 5px solid transparent;
+    border-left: 6px solid #b0b7c3;
+}

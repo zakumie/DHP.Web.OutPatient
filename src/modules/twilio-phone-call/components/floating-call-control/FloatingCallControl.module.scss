@@ -1,0 +1,648 @@
+@import 'scss/colors';
+
+.floatingCallControl {
+  position: fixed;
+  z-index: 9999;
+  border-radius: 16px;
+  box-shadow: 0 8px 32px rgba($black, 0.15);
+  width: 340px;
+  font-family: 'Roboto', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  -webkit-user-select: none;
+  user-select: none;
+  overflow: visible;
+  display: flex;
+  flex-direction: column;
+  // Default transform origin - will be overridden by inline style if animationOrigin is provided
+  transform-origin: bottom right;
+  
+  // Only disable animations while actively dragging
+  &.dragging {
+    animation: none !important;
+    transition: none !important;
+    cursor: grabbing;
+    
+    .header {
+      cursor: grabbing;
+    }
+  }
+  
+  // Allow closing animation even when dragged
+  &.dragged:not(.closing) {
+    animation: none;
+  }
+}
+
+// Animation states
+.hidden {
+  opacity: 0;
+  transform: scale(0.3);
+  pointer-events: none;
+}
+
+.visible {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.opening {
+  animation: expandIn 0.35s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+}
+
+.closing {
+  animation: scaleOut 0.2s cubic-bezier(0.4, 0, 1, 1) forwards;
+  pointer-events: none;
+}
+
+// Position variants with appropriate transform origins for expand animation
+.bottomRight {
+  bottom: 24px;
+  right: 24px;
+  transform-origin: bottom right;
+}
+
+.bottomLeft {
+  bottom: 24px;
+  left: 24px;
+  transform-origin: bottom left;
+}
+
+.topRight {
+  top: 24px;
+  right: 24px;
+  transform-origin: top right;
+}
+
+.topLeft {
+  top: 24px;
+  left: 24px;
+  transform-origin: top left;
+}
+
+.middle {
+  // Use fixed vertical offset instead of translate(-50%, -50%) to prevent
+  // header from jumping when dialpad opens (panel height changes).
+  // The panel expands DOWNWARD only, keeping header position stable.
+  --panel-collapsed-height: 112px; // header (~64px) + content (~48px)
+  
+  left: 50%;
+  top: calc(50% - var(--panel-collapsed-height) / 2);
+  transform: translateX(-50%);
+  transform-origin: top center;
+
+  // Override visible state - only horizontal centering needed
+  &.visible {
+    transform: translateX(-50%) scale(1);
+  }
+
+  // Override hidden state - only horizontal centering needed
+  &.hidden {
+    transform: translateX(-50%) scale(0.3);
+  }
+
+  &.opening {
+    animation: expandInMiddle 0.35s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+  }
+
+  &.closing {
+    animation: scaleOutMiddle 0.2s cubic-bezier(0.4, 0, 1, 1) forwards;
+  }
+}
+
+// Header section (dark)
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background-color: $background-dark-primary;
+  padding: 18px;
+  border-radius: 16px 16px 0 0;
+  cursor: grab;
+  
+  &:active {
+    cursor: grabbing;
+  }
+}
+
+.title {
+  color: $background-white-background;
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 28px;
+  margin: 0;
+}
+
+.statusIndicator {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.statusText {
+  color: rgba($background-white-background, 0.8);
+  font-size: 12px;
+  font-weight: 400;
+}
+
+// Content section (white)
+.content {
+  display: flex;
+  flex-direction: column;
+  padding: 12px;
+  background-color: $background-white-background;
+  border-radius: 0 0 16px 16px;
+  gap: 8px;
+
+  // Remove bottom radius when dialpad is open
+  &.dialpadOpen {
+    border-radius: 0;
+  }
+}
+
+.mainRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  width: 100%;
+}
+
+.controls {
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+.info {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex: 1;
+  min-width: 0;
+}
+
+.number {
+  color: $black;
+  font-size: 14px;
+  font-weight: 700;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.duration {
+  color: $black;
+  font-size: 12px;
+  font-weight: 400;
+  white-space: nowrap;
+}
+
+.statusRow {
+  width: 100%;
+}
+
+.status {
+  color: $black;
+  font-size: 12px;
+  font-weight: 400;
+  word-wrap: break-word;
+  overflow-wrap: break-word;
+}
+
+.statusConnecting,
+.statusRinging {
+  color: $graphs-light-yellow;
+}
+
+.statusConnected {
+  color: $black;
+}
+
+.statusDisconnecting,
+.statusFailed {
+  color: $stratification-critical;
+}
+
+.buttons {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-shrink: 0;
+}
+
+.divider {
+  width: 1px;
+  height: 24px;
+  background-color: $stroke-disabled;
+  flex-shrink: 0;
+}
+
+.button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: none;
+  cursor: pointer;
+  transition: all 0.2s ease;
+
+  &:hover {
+    opacity: 0.85;
+  }
+
+  &:active {
+    transform: scale(0.95);
+  }
+
+  &:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+    transform: none;
+  }
+}
+
+.buttonMute {
+  width: 24px;
+  height: 24px;
+  background: transparent;
+  color: $main-active-primary;
+  padding: 0;
+  flex-shrink: 0;
+
+  &:hover {
+    opacity: 0.7;
+  }
+}
+
+.buttonMuted {
+  color: $stratification-critical;
+
+  &:hover {
+    opacity: 0.7;
+  }
+}
+
+.buttonHangup {
+  background: $stratification-critical;
+  color: $background-white-background;
+  padding: 8px;
+  border-radius: 6px;
+  font-size: 12px;
+  font-weight: 700;
+  white-space: nowrap;
+  flex-shrink: 0;
+  line-height: normal;
+
+  &:hover {
+    background: darken($stratification-critical, 10%);
+  }
+}
+
+.buttonDismiss {
+  background: rgba($background-dark-primary, 0.15);
+  width: 24px;
+  height: 24px;
+  border-radius: 4px;
+  padding: 0;
+
+  &:hover {
+    background: rgba($background-dark-primary, 0.25);
+  }
+}
+
+// Error panel styling
+.errorPanel {
+  .header {
+    background: $stratification-critical;
+  }
+  
+  .content {
+    background-color: $background-white-background;
+  }
+  
+  .status {
+    color: $stratification-critical;
+    font-weight: 500;
+  }
+}
+
+.pulse {
+  width: 10px;
+  height: 10px;
+  background: $graphs-light-yellow;
+  border-radius: 50%;
+  animation: pulse 1.5s ease-in-out infinite;
+  flex-shrink: 0;
+}
+
+// Animations
+// Open animation: Expand from origin with spring-like overshoot
+@keyframes expandIn {
+  0% {
+    opacity: 0;
+    transform: scale(0.3);
+    filter: blur(4px);
+  }
+  50% {
+    opacity: 0.8;
+    filter: blur(1px);
+  }
+  70% {
+    transform: scale(1.02);
+    filter: blur(0);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+    filter: blur(0);
+  }
+}
+
+// Close animation: Material Design scale + fade
+@keyframes scaleOut {
+  0% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(0.85);
+  }
+}
+
+// Middle position animations (horizontal centering only - panel expands downward)
+@keyframes expandInMiddle {
+  0% {
+    opacity: 0;
+    transform: translateX(-50%) scale(0.3);
+    filter: blur(4px);
+  }
+  50% {
+    opacity: 0.8;
+    filter: blur(1px);
+  }
+  70% {
+    transform: translateX(-50%) scale(1.02);
+    filter: blur(0);
+  }
+  100% {
+    opacity: 1;
+    transform: translateX(-50%) scale(1);
+    filter: blur(0);
+  }
+}
+
+@keyframes scaleOutMiddle {
+  0% {
+    opacity: 1;
+    transform: translateX(-50%) scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: translateX(-50%) scale(0.85);
+  }
+}
+
+// Legacy center position animations (kept for reference, no longer used)
+@keyframes expandInCenter {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(0.3);
+    filter: blur(4px);
+  }
+  50% {
+    opacity: 0.8;
+    filter: blur(1px);
+  }
+  70% {
+    transform: translate(-50%, -50%) scale(1.02);
+    filter: blur(0);
+  }
+  100% {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1);
+    filter: blur(0);
+  }
+}
+
+@keyframes scaleOutCenter {
+  0% {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(0.85);
+  }
+}
+
+@keyframes pulse {
+  0%,
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.5;
+    transform: scale(1.2);
+  }
+}
+
+// Dev mode controls
+.devControls {
+  background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+  padding: 10px 12px;
+  border-top: 1px dashed rgba(255, 255, 255, 0.2);
+}
+
+.devHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 8px;
+}
+
+.devBadge {
+  background: linear-gradient(90deg, #ff6b6b, #feca57);
+  color: #1a1a2e;
+  font-size: 9px;
+  font-weight: 800;
+  padding: 2px 6px;
+  border-radius: 4px;
+  letter-spacing: 0.5px;
+}
+
+.devState {
+  color: rgba(255, 255, 255, 0.7);
+  font-size: 11px;
+  font-family: 'Monaco', 'Menlo', monospace;
+  background: rgba(255, 255, 255, 0.1);
+  padding: 2px 8px;
+  border-radius: 4px;
+}
+
+.devButtons {
+  display: flex;
+  gap: 8px;
+}
+
+.devButton {
+  flex: 1;
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  color: white;
+  font-size: 11px;
+  font-weight: 600;
+  padding: 6px 12px;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+
+  &:hover {
+    background: rgba(255, 255, 255, 0.2);
+    border-color: rgba(255, 255, 255, 0.3);
+  }
+
+  &:active {
+    transform: scale(0.97);
+  }
+}
+
+// Responsive adjustments
+@media (max-width: 480px) {
+  .floatingCallControl {
+    left: 12px;
+    right: 12px;
+    width: auto;
+  }
+
+  .bottomRight,
+  .bottomLeft {
+    bottom: 12px;
+  }
+
+  .topRight,
+  .topLeft {
+    top: 12px;
+  }
+}
+
+// Dialpad styles
+.buttonDialpad {
+  width: 24px;
+  height: 24px;
+  background: transparent;
+  color: $main-active-primary;
+  padding: 0;
+  flex-shrink: 0;
+  border: none;
+  outline: none;
+
+  &:hover {
+    opacity: 0.7;
+  }
+
+  &.active {
+    color: $stratification-critical;
+  }
+}
+
+.dialpadWrapper {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 0.3s ease-out;
+  
+  &.dialpadOpen {
+    grid-template-rows: 1fr;
+  }
+}
+
+.dialpadContainer {
+  overflow: hidden;
+  min-height: 0;
+}
+
+.dialpadInner {
+  padding: 20px 24px;
+  background-color: $background-white-background;
+  border-radius: 0 0 16px 16px;
+  display: flex;
+  justify-content: center;
+}
+
+
+
+.dialpadGrid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+  justify-items: center;
+}
+
+.dialpadButton {
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  background-color: $background-dark-primary;
+  color: $background-white-background;
+  border: none;
+  font-size: 28px;
+  font-weight: 400;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  -webkit-user-select: none;
+  user-select: none;
+
+  &:hover:not(:disabled) {
+    background-color: lighten($background-dark-primary, 10%);
+    transform: scale(1.05);
+  }
+
+  &:active:not(:disabled) {
+    transform: scale(0.95);
+    background-color: lighten($background-dark-primary, 5%);
+  }
+
+  &:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+}
+
+@keyframes slideDown {
+  from {
+    max-height: 0;
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    max-height: 400px;
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes slideUp {
+  from {
+    max-height: 400px;
+    opacity: 1;
+    transform: translateY(0);
+  }
+  to {
+    max-height: 0;
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+}
+
+@media (max-width: 480px) {
+  .dialpadGrid {
+    gap: 12px;
+  }
+
+  .dialpadButton {
+    width: 56px;
+    height: 56px;
+    font-size: 22px;
+  }
+}

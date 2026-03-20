@@ -1,0 +1,42 @@
+@import "colors";
+
+.smartap-btn {
+    cursor: pointer;
+    color: $main-active-primary;
+    border: 1px solid $main-active-primary;
+    border-radius: 4px;
+    font-weight: bold;
+    padding: 4px 8px;
+    gap: 4px;
+    transition: ease-in-out .2s;
+    &:hover {
+        color: white;
+        background-color: $main-active-primary;
+    }
+}
+
+.icd10-textarea {
+    border-radius: 5px;
+    resize: none;
+    border: 1px solid #D5D8DE;
+    outline: none;
+    &:focus {
+        border: 1px solid $main-active-primary;
+        outline: 1px solid $main-active-primary;
+    }
+}
+
+.smartap-feedback-input {
+    border: 1px solid #D5D8DE;
+    outline: none;
+    &:focus {
+        outline: 1px solid $main-active-primary;
+        border: 1px solid $main-active-primary;
+    }
+}
+.apgen-plan-no-select {
+    user-select: none;
+    -webkit-user-select: none;
+    -moz-user-select: none;
+    -ms-user-select: none;
+}

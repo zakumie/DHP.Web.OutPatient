@@ -1,0 +1,643 @@
+{
+    "API_TIMEOUT": 300000,
+    "IDLE_TIMEOUT_MINUTES": 60,
+    "APPLICATION_NAME": "Digital Health Platform",
+    "GRID_DEFAULT_ITEMS_PER_PAGE": 150,
+    "GRID_DEFAULT_MACROS_ITEMS_PER_PAGE": 25,
+    "GRID_SHARED_MACROS_ITEMS_PER_PAGE": 100,
+  "PERMISSIONS": {
+    "CREATE_ROLE": "53c0f99d-e591-4d0b-ae19-638edd446c3c",
+    "DELETE_ROLE": "56a083fd-3412-4255-b774-023f8d063cd5",
+    "EDIT_ROLE": "6937ce0a-fc11-477b-8e0c-dd60d2bcfeeb",
+    "CREATE_USER": "e8bfffda-6b01-4282-987d-c5c21d116e21",
+    "DELETE_USER": "da4845b9-157b-4e35-8043-14836614416a",
+    "EDIT_USER": "3e44a9dc-9f98-481c-8b26-8b6fee5cad7f",
+    "LOCK_USER": "920e0596-29f1-486b-85f8-052668e770f3",
+    "CREATE_ORGANIZATION": "3c811b7b-3d1e-43b6-b95c-dcf8659a6a6e",
+    "EDIT_ORGANIZATION": "4bfd82da-176c-4e72-ac81-df6edfa39216",
+    "DELETE_ORGANIZATION": "38c8f74d-7822-4e8a-8944-c4ae37c41869",
+    "SEARCH_PATIENT": "9d4a063b-ea91-4313-99fc-2adcc658ac73",
+    "VIEW_PATIENT_DETAILS": "dbf5fae5-4927-420d-b8c8-2b483329e336",
+    "EDIT_PATIENT": "a4d53301-d153-471e-be02-d77fb7200c7b",
+    "DELETE_PATIENT": "8ffade7f-f5c2-40c7-9b0b-c43456d69f4e",
+    "CREATE_ENCOUNTER": "e9b9c18a-09a7-4996-b9ef-c9b4b3bedf75",
+    "EDIT_ENCOUNTER": "26244eb5-aa8f-458f-b026-af6b9d9ce798",
+    "EDIT_ENCOUNTER_BASIC_INFO_ALL_PROVIDERS": "9d5efe64-cda6-4214-a6e5-f1e38ae41f8c",
+    "DELETE_ENCOUNTER_OWN": "4d245032-c4ae-448d-9d89-eb73e4017c0e",
+    "DELETE_ENCOUNTER_ANY": "c0efaa0d-fbac-4c5c-95bf-cef1fcd67c48",
+    "VIEW_ENCOUNTER": "548c8260-c849-46f3-888b-9d27353f7e56",
+    "CREATE_ADMISSION": "bb472d73-5834-4027-a05c-6f8097efc796",
+    "EDIT_ADMISSION": "1ecb1e34-dff5-445e-a6b9-02f8a37ab00d",
+    "UPDATE_CARETYPE": "6c45fb6e-9566-4846-9f95-b0143ee0a377",
+    "VIEW_ADMISSION": "d1a2b3c2-e693-4f72-8021-ddb89cd35f96",
+    "CREATE_APPOINTMENT": "a5bbccb3-5ee7-4b79-ab37-6e342871b21a",
+    "DELETE_APPOINTMENT": "bf3943ba-74b0-4674-8bb9-9a0cde037d63",
+    "EDIT_APPOINTMENT": "ca458b70-83ef-49c7-a253-d34db04c1e04",
+    "VIEW_APPOINTMENT": "2df3c6fc-ed19-4ce2-9345-036263979f21",
+    "ACCESS_ROUNDING": "b867276d-ca94-4dc1-976b-8d775c0c4cc8",
+    "VIEW_INSURANCE": "cc8e11e5-34ac-4a92-ad95-2528b4e5d13f",
+    "CREATE_INSURANCE": "67c7ffa4-ceab-427f-8378-c24a876ad8b7",
+    "EDIT_INSURANCE": "d4d18040-ef91-4bca-b39a-fc47866dcbcd",
+    "DELETE_INSURANCE": "f25d0678-de78-44ac-963e-513f48f27a56",
+    "UPDATE_INSURANCE": "d4d18040-ef91-4bca-b39a-fc47866dcbcd",
+    "NOT_CONTRACTED_PATIENT": "adfa733e-2816-41de-bb7e-a545b3aabf39",
+    "NLP": "f3d3d554-f7c1-4756-ac9e-c1d7e38095b2",
+    "IMPORT_EXTERNAL_PATIENT": "72d21685-846b-4e2a-bad1-7e9884a15d12",
+    "CREATE_ALLERGY": "f9037353-48c8-4da2-93ec-be89119f915d",
+    "CREATE_MEDICATION": "d7b59e5n-b46f-4ea3-bda3-59b852e52e9d",
+    "UPDATE_MEDICATION": "1d6a5ccc-a6eb-4d55-bd8c-d1d4ea9cf57b",
+    "CREATE_IMMUNIZATION": "35698e92-b305-4d78-be5f-c45320df960c",
+    "DELETE_PATIENTPROBLEMLIST": "608016ef-9bb7-4497-9d0d-cb4b5c3382b3",
+    "EDIT_PATIENTPROBLEMLIST": "2012a00c-e753-4345-9310-d4f2337f427f",
+    "CREATE_PRESCRIPTIONS": "111b9105-f7dd-45b7-97e5-52aa96dc91b0",
+    "VIEW_PRESCRIPTIONS": "f3be89e1-bdc6-4041-8850-b75376539662",
+    "CREATE_VITAL": "a8c3608f-1a0a-46f9-a9b9-3f6384cf7f37",
+    "DELETE_VITAL": "ab69be1a-9474-4c9a-ac19-81707eff38d3",
+    "CREATE_MACRO": "4d9039f2-9fb5-4086-ab64-6dfb80598005",
+    "VIEW_MACRO": "66481748-b827-4546-8d99-ecfcc096dbf9",
+    "EDIT_MACRO": "c8f4a534-adba-4287-98d9-3e533f4375a6",
+    "DELETE_MACRO": "f6f39060-35be-4f5c-8e06-02eef2488a01",
+    "UPDOX_ACCESS": "419a3f80-f8ce-4df9-a3b6-63b99f388281",
+    "DOCUMENT_UPLOAD": "b9b3bec0-53bf-4585-a807-b66220a176e1",
+    "DICTATION": "29644cd9-88fb-4f6f-b67d-bd19bbab7049",
+    "SIGN_NOTES": "48b68d7b-1c04-4af8-8bf7-8949979f04f4",
+    "CREATE_ORDER": "5a250d20-1ed4-41a1-a4ae-9f1ecd8482ce",
+    "VIEW_ORDER": "02ce915c-c624-433e-ac8e-e9076dae1afe",
+    "CONSULTS_CARDIOLOGY_FILTER": "13863c3e-73df-49e8-b141-49ae02b345a3",
+    "CONSULTS_NEPHROLOGY_FILTER": "f6697616-ec89-4adb-950b-6a3c25089281",
+    "CCM_FILTER": "46fe3d0e-78f6-4f13-b91b-fb0711e0773d",
+    "CLEAR_CONSULT_PATIENT": "1f6b2b42-edaa-4c24-a6c4-709a9ccc3947",
+    "CLOSE_ENCOUNTER": "914098ce-129e-4125-a85a-f6f3f9b3a86c",
+    "RVU_ADMIN": "68af5e1e-e377-4841-b3f9-c26ca19482a4",
+    "UPLOAD_HIE": "5d95e583-d466-4abe-85f8-f4d25601d562",
+    "FETCH_HIE": "6ee624b2-a4df-47df-83d8-c24e98299afb",
+    "VIEW_HIE": "a138e605-748d-4c90-92a8-38f3a98411e8",
+    "VIEW_HIE_DOCUMENTS": "7264ed6a-5e31-4e91-b888-2481b6c40a8d",
+    "TELEHEALTH": "897eef77-6065-4ef6-963d-01b85ccf91eb",
+    "MANUAL_FETCH_HIE": "605f6372-63c3-49b3-aa99-37cde367b864",
+    "EDIT_PATIENT_ALLERGY": "bb2a6e3e-67ea-4fab-95b4-fb21184ed575",
+    "EDIT_PATIENT_RADIOLOGY": "217ddb53-1b4d-43e0-8ae7-5d1b8fbf7645",
+    "EDIT_PATIENT_LAB": "bbfaf505-d750-4988-9674-8436687b4490",
+    "EDIT_PATIENT_IMMUNIZATION": "5517bd4b-9806-495f-9457-094418b8bfae",
+    "CHARGE_CAPTURE": "3e11e309-43cd-4dba-b03d-cc9c7e06791a",
+    "COPY_PATIENT_ENCOUNTERS": "7303f7ce-1b14-462e-ab8b-19861bfdf1d5",
+    "REMOVE_PATIENT_FROM_ORG_LIST": "885e038b-f34a-41ff-9ad8-c4a5ea90fa94",
+    "EDIT_CQM": "581f3ce6-63f1-4519-89d9-03adadd18326",
+    "CQM_CUSTOM": "739cae69-e053-4029-af53-62b2cc2023d4",
+    "AARI": "632e7681-40da-4a46-8d28-fd959936782c",
+    "WOUND_CARE_NOTE": "5878a155-9431-43fc-8f5b-61243c129bb3",
+    "PSYCH_NOTES": "1c6c9d1f-4d1e-48c5-b723-9baef3531bec",
+    "SMART_SCRIBE": "2428cf25-3918-4d63-b3a7-f124c33c9b22",
+    "SMART_AP": "5889bf10-a25d-4ff7-81ff-a68b20e2b617",
+    "ENCOUNTER_NOTE": "94c3eaae-7c51-4585-bdc3-5d8b1b59e8ca",
+    "UPDATE_FACILITY_VMID": "f9c332a6-605b-44e0-80f6-ac23cec32f5b",
+    "MOBILE_QR_CODE": "52edc4fd-8aaa-43e8-82de-4485601ba9f0",
+    "EDIT_DATASOURCE": "00977007-32f3-45ce-84a3-2fdee5e8bb91",
+    "INCLUDE_OTHER_PROVIDERS_DATA": "6a2feee2-7d9f-4a09-a249-5003b2ff4cee",
+    "ENABLE_PATIENT_MANAGER_WIDGET": "672e5773-91bd-4ef7-8fb9-4ace2f48b4d1",
+    "ENABLE_APPOINTMENTS_WIDGET": "c9116e15-5a7f-44b2-ba0b-b859ae72fd7d",
+    "FETCH_AI_PATIENT_LAB_RESULT": "a297e2ea-baa1-4553-a25d-c5acb2a41942",
+    "CONDITION_DETECTION": "9cbc7457-eb9d-4c58-afad-46df04b40ac1",
+    "SMART_QUERY": "a15ac545-7f7b-4237-a03d-a6c317e73ccf",
+    "EDIT_PATIENT_ACO": "eb3524d3-1b2b-4c0d-b409-2f0bd161d9b9",
+    "COSIGNING_ENCOUNTER": "01971a5a-15c0-72f2-ae1e-04f6d077a01b",
+    "REVIEW_ENCOUNTER": "01971a95-ca12-76f0-8cdd-5dc829534cea",
+    "VIEW_DCT": "c238e9ef-fff1-4be3-9586-f4ec04608343",
+    "SYNC_PATIENT_CODE_STATUS": "032059f9-3bab-4f1a-911b-5f2587276ada",
+    "ALLOW_CACHE_TAB": "c71e7892-fbd5-485c-bb2a-4456d49c9ffe",
+    "CONTENT_CREATION": "2d174516-bc00-410c-8f2b-ace642d8d3f6",
+    "CME_COURSE_APPROVAL": "a5373c11-91bd-4024-ade7-1f903ff0c048",
+    "CQM_VALIDATION": "c689f38f-8051-4f67-b0a4-6a1bc99be259",
+    "AARI_STREAMING": "cc12d3b1-d8d4-4cee-aced-be846b304c7d",
+    "ELIGIBILITY_CHECK": "bda2cfa6-ca97-4526-9146-0e9d2f38ee64",
+    "ELIGIBILITY_VIEW": "9304e6a6-ea28-4601-bcaa-fdf27dfd766d",
+    "COVERAGE_CHECK": "cc82a774-9a0a-4135-8868-7808212cce97",
+    "COVERAGE_VIEW": "a24d38ed-31ce-401e-b0fe-d92876ede8ea",
+    "AI_DATA_LOOKUP": "97cbc2c9-af9b-4211-9a38-45d70a9263ca",
+    "AI_DATA_LOOKUP_REACTIVATE": "049a3fb4-046a-4415-a9af-8d13e5f8b0dc",
+    "AP_GENERATION": "5bc341ca-67a6-473c-af97-4d23bb92837b",
+    "DELETE_TOPIC_OR_STICKYNOTE": "1a8c8239-d157-4e12-9af0-caf9716a369a",
+    "WAYSTAR_NPI": "127a2417-c953-42d8-b659-d19e6e5660d2",
+    "MANAGE_ON_CALL_PHONE_NUMBER": "5ebf3215-73ff-440a-9716-4e7ca7dba95f",
+    "VIEW_ON_CALL_ALL_PROVIDERS": "2054d9f1-2a80-4eec-aa22-d7b64d2c3100",
+    "VIEW_ON_CALL_ESCALATION": "50bc86f9-8314-460d-8ae9-f6feffca2342",
+    "EDIT_ON_CALL_ESCALATION": "c60c084a-401f-441b-b8a0-bd8f588e115b",
+    "VIEW_ON_CALL_SETTINGS": "d6db09ff-fb6c-4082-ac9a-c68ae0b92e8a",
+    "EDIT_ON_CALL_SETTINGS": "8a979d98-74ad-472e-aba0-b12c170d116e",
+    "VIEW_ON_CALL_ALL_INCIDENTS": "27827f13-a4fe-4f9f-9e21-700a1b861e00",
+    "VIEW_ON_CALL_MY_INCIDENTS": "c5ca0240-7092-4461-9406-d9716d4291b4",
+    "CREATE_TEST_ON_CALL_INCIDENT": "fc14df39-248c-438f-b658-b9062e4448e2"
+  },
+    "FEATURES": {
+        "INTELLIGENT_QUERY": "a15ac545-7f7b-4237-a03d-a6c317e73ccf",
+        "RTH_DASHBOARD": "19b35834-1f78-41ea-a65b-629ce933899b",
+        "SPECIALTY_RTH_DASHBOARD": "961d193d-b747-4ff5-a11a-379024221c05",
+        "MANAGEMENT_DASHBOARD": "53889e7c-cb25-437b-9c92-c77572a77a91",
+        "PRODUCTIVITY_DASHBOARD": "8FDE63A2-93A9-4245-9E01-57131E2E1A75",
+        "ACO_DASHBOARD": "984aa68f-ccf4-47d0-95e9-0c0ec01bb0fb",
+        "ADMISSION_DASHBOARD": "a6fe5ce4-73a1-49fd-82ff-e3f8415d214d",
+        "HQN_DASHBOARD": "98c45168-8fdd-42a6-af77-830dc16e0dd1"
+    },
+    "REFERENCE_TYPES": {
+        "ACTIVITY_TYPE": "ACTIVITY_TYPE",
+        "ADDENDUMCATEGORY": "ADDENDUMCATEGORY",
+        "ADDRESSTYPE": "ADDRESSTYPE",
+        "ADMINGENDER_FEMALE": 11,
+        "ADMINGENDER_MALE": 10,
+        "ADMINGENDERTYPE": "ADMINGENDERTYPE",
+        "ADMISSION_CODE_STATUS":"ADMISSION_CODE_STATUS",
+        "ADMISSION_REASON":"ADMISSION_REASON",
+        "APPOINTMENTDELETEREASON": "APPOINTMENT_DELETE_REASON",
+        "BASICCOMMAND": "BASICCOMMAND",
+        "BILLINGCO": "BillingCo",
+        "CARETYPE": "CARETYPE",
+        "CODONSETUNIT" : "CODONSETUNIT",
+        "COMMTYPEEMAIL": "COMMTYPEEMAIL",
+        "COMMTYPEFAX": "COMMTYPEFAX",
+        "COMMTYPEPHONE": "COMMTYPEPHONE",
+        "CONSENT_METHOD": "CONSENT_METHOD",
+        "COSIGNINGFREQUENCY": "COSIGNINGFREQUENCY",
+        "CQMMEDICALREASON": "CQMMEDICALREASON",
+        "CQMOPTIONTYPE": "CQMOPTIONTYPE",
+        "DATASOURCE": "DataSource",
+        "DISCHARGEACTIONCODE":"DISCHARGEACTIONCODE",
+        "DISCHARGEDISPOSITION" : "DISCHARGEDISPOSITION",
+        "DISCHARGELOCATIONTYPE" : "DISCHARGETOLOCATIONTYPE",
+        "DISCHARGEPREGNANCYSTATUS" : "DISCHARGEPREGNANCYSTATUS",
+        "DISCHARGETOBACCOUSE" : "DISCHARGETOBACCOUSE",
+        "DODTYPE" : "DODTYPE",
+        "EMPLOYMENTSTATUS_MILLITARYSTATUS": "Military",
+        "EMPLOYMENTSTATUS": "EMPLOYMENTSTATUS",
+        "ENCOUNTERDOCTYPE" : "ENCOUNTERDOCTYPE",
+        "ENCOUNTERERRORSTATUSREASON": "ENCOUNTERERRORSTATUSREASON",
+        "ENCOUNTERSTATUS": "ENCOUNTERSTATUS",
+        "ENCOUNTERTYPE": "ENCOUNTERTYPE",
+        "ETHNICITY": "ETHNICITY",
+        "FEEDBACK_SUBJECT": "FEEDBACK_SUBJECT",
+        "GENDERATBIRTH": "GENDERATBIRTH",
+        "GENDERIDENTITY": "GENDERIDENTITY",
+        "IMMUNIZATIONSTATUS": "IMMUNIZATION_CONSENT_STATUS",
+        "INSADDRTYPE": "INSADDRTYPE",
+        "INSPHONETYPE": "INSPHONETYPE",
+        "INSURANCEADDRTYPE": "INSURANCEADDRTYPE",
+        "INSURANCETYPE": "INSURANCETYPE",
+        "LANGUAGEPREFERRED": "LANGUAGEPREFERRED",
+        "LANGUAGEPROFICIENCY": "LANGUAGEPROFICIENCY",
+        "MANNEROFDEATH" : "MANNEROFDEATH",
+        "MARITALSTATUS": "MARITALSTATUS",
+        "MEDICATIONCLASS": "MEDICATIONCLASS",
+        "MEDICATIONSTAUS": "MEDICATION_STATUS",
+        "MEDICATIONUNIT": "MEDICATION_UNIT",
+        "MILLITARYSTATUS": "MILLITARYSTATUS",
+        "ORG_REGION_NAME": "ORG_REGION_NAME",
+        "ORGPHONETYPE": "ORGPHONETYPE",
+        "ORGTYPE": "ORGTYPE",
+        "PAYERTYPE":"PAYERTYPE",
+        "PERSONIDCARDTYPE": "PERSONIDCARDTYPE",
+        "DOCUMENT_CATEGORY": "DOCUMENT_CATEGORY",
+        "PHYSICAL_EXAM_SECTION": "PHYSICAL_EXAM_SECTION",
+        "PERSONTYPE": "PERSONTYPE",
+        "PHYSICIANSERVICESTYPE": "PHYSICIANSERVICESTYPE",
+        "PREFERREDCOMM": "PREFERREDCOMM",
+        "PREFIX": "PREFIX",
+        "RACE": "RACE",
+        "REFERRINGLOCATIONTYPE": "REFERRINGLOCATIONTYPE",
+        "RELATIONSHIPTOINSURED": "RELATIONSHIPTOINSURED",
+        "RELATIONSHIPTOPATIENT_POA": "POA",
+        "RELATIONSHIPTOPATIENT_SELF": "SEL",
+        "RELATIONSHIPTOPATIENT": "RELATIONSHIPTOPATIENT",
+        "RESPITECAREAPPROXDAYS": "RESPITECAREAPPROXDAYS",
+        "ROLEBILLABLE": "ROLE_BILLABLE",
+        "SEXUALORIENTATION": "SEXUALORIENTATION",
+        "STATES": "STATES",
+        "SUFFIX": "SUFFIX",
+        "TAXONOMYCODE": "TAXONOMYCODE",
+        "USERDATEFORMAT": "USERDATEFORMAT",
+        "USERDISPLAYLANGUAGE": "USERDISPLAYLANGUAGE",
+        "USERTIMEFORMAT": "USERTIMEFORMAT",
+        "USTIMEZONE": "USTIMEZONE",
+        "VISITTYPE" : "VISITTYPE",
+        "VITALRANGELABEL": "VITAL_RANGE_LABEL",
+        "ACADEMYCATEGORY": "ACADEMYCATEGORY",
+        "CACHE": "CACHE"
+    },
+    "SELF_RELATIONSHIP_VALUE": "SEL",
+    "USER_PREFERENCES": [{
+        "ID": "spa_mode_enabled",
+        "TYPE": "Switch",
+        "DEFAULT_VALUE": "false"
+    }, {
+        "ID": "minimize_sidebar_by_default",
+        "TYPE": "Switch",
+        "DEFAULT_VALUE": "false"
+    }, {
+        "ID": "disable_automatic_feedback_screen_capture",
+        "TYPE": "Switch",
+        "DEFAULT_VALUE": "false" 
+    }, {
+        "ID": "region",
+        "TYPE": "",
+        "DEFAULT_VALUE": "-6"
+
+    }],
+    "S2T_BASE_COMMANDS": ["BASECOMMANDS"],
+    "ENTITYNAME": {
+        "PERSON": "Person"
+    },
+    "ENCOUNTERS": {
+        "ENCOUNTERSTATUSID_OPEN": "1275",
+        "ENCOUNTERDOCTYPEID_DEFAULT": "1556",
+        "VISITTYPEID_INPERSON": "1557",
+        "ENCOUNTERSTATUSID_CLOSED": "1276",
+        "ENCOUNTERSTATUSID_COPIED": "3276",
+        "TELE_HEALTH": "1558",
+        "TELE_PHONE": "1559"
+    },
+    "ROLES": {
+        "PHYSICIAN": "d5578180-ba36-45fa-a2c8-14cdf2964c65",
+        "NON_PHYSICIAN_PRACTITIONER": "83034899-6e03-45d9-a3b4-f47f1ceb4247",
+        "FACILITY_ACT": "133be57c-5429-4de1-9d6e-bb719beb5063",
+        "ALTEA_ADVANCED_ADMINISTRATOR": "3780ab12-eb4c-48ea-1a02-08db37a65ec5",
+        "DEMO": "D5578180-BA36-45FA-A2C8-14CDF2964C65",
+        "ALTEA_ADMINISTRATOR": "abd116e5-fb70-4bc8-b976-9a3fe7bb656f",
+        "ADVANCED_PRACTICE_PRACTITIONER": "83034899-6E03-45D9-A3B4-F47F1CEB4247",
+        "CONSULT": "6c6364d9-714f-4ea2-f539-08dbfced7e23",
+        "CONSULT_APP": "216e9b25-e89b-42e7-d5eb-08dc8ef47284"
+    },
+    "TEMPLATES": {
+        "PROGRESS": {
+            "typeId": "0",
+            "id": "1556"
+        },
+        "ANNUAL": {
+            "typeId": "1291",
+            "id": "2839"
+        },
+        "CHRONIC": {
+            "typeId": "1296",
+            "id": "2840"
+        },
+        "BIOPSYCHOSOCIAL_ASSESSMENT": {
+            "typeId": "2925",
+            "id": "2928"
+        },
+        "LCSW": {
+            "typeId": "2926",
+            "id": "2929"
+        },
+        "LCSW_THERAPY_SERVICES": {
+            "typeId": "2927",
+            "id": "2930"
+        },
+        "BAWMS": {
+            "typeId": "3247",
+            "id": "3249"
+        },
+        "BHPWMS": {
+            "typeId": "3248",
+            "id": "3250"
+        },
+        "DEPRESSION" : {
+            "typeId": "3287",
+            "id": "3288"
+        },
+        "CHARGE_CAPTURE": {
+            "typeId": "3336",
+            "id": "3337"
+        },
+        "WOUND_CARE": {
+            "typeId": "3338",
+            "id": "3339"
+        },
+        "PSYCHOLOGY": {
+            "typeId": "3368",
+            "id": "3369"
+        },
+        "PSYCHIATRY": {
+            "typeId": "3370",
+            "id": "3890"
+        },
+        "PSYCHOLOGY_CAPACITY": {
+            "typeId": "3371",
+            "id": "3369"
+        },
+        "PSYCHOLOGY_ADMISSION_INTAKE": {
+            "typeId": "3372",
+            "id": "3890"
+        },
+        "TELE_HEALTH": {
+            "typeId": "3507",
+            "id": "1556"
+        },
+        "REHAB": {
+            "typeId": "3517",
+            "id": "3518"
+        },
+        "COGNITIVE": {
+            "typeId": "3801",
+            "id": "3802"
+        },
+        "TCM": {
+            "typeId": "3722",
+            "id": "3723"
+        },
+        "ENCOUNTER": {
+          "typeId": "3710",
+          "id": "3711"
+        },
+        "PSYCHOLOGY_SPECTRUM": {
+          "typeId": "3716",
+          "id": "3717"
+        },
+        "SPECTRUM_WOUND_CARE": {
+          "typeId": "3718",
+          "id": "3719"
+        },
+        "SOAP": {
+            "typeId": "3720",
+            "id": "3721"
+        },
+        "THRIVE_PSYCHIATRY": {
+          "typeId": "3748",
+          "id": "3749"
+        },
+        "THRIVE_PSYCHIATRY_ADMISSION": {
+          "typeId": "3750",
+          "id": "3749"
+        },
+        "THRIVE_PSYCHOLOGY_ADMISSION": {
+          "typeId": "3751",
+          "id": "3752"
+        },
+        "THRIVE_PSYCHOLOGY": {
+          "typeId": "3753",
+          "id": "3754"
+        },
+        "THRIVE_PSYCHOLOGY_CAPACITY": {
+          "typeId": "3755",
+          "id": "3756"
+        },
+        "ON_CALL": {
+            "typeId": "3841",
+            "id": "3842"
+        },
+        "DISCHARGE_SUMMARY": {
+            "typeId": "3843",
+            "id": "3844"
+        },
+        "PSYCH_PROVIDER": {
+            "typeId": "3870",
+            "id": "3871"
+        },
+        "BAWOMS": {
+            "typeId": "3891",
+            "id": "3892"
+        },
+        "BAWMS_SPECTRUM": {
+            "typeId": "3941",
+            "id": "3942"
+        },
+        "CHRONIC_CONDITION": {
+            "typeId": "3947",
+            "id": "3948"
+        },
+        "UNSTRUCTURED_ON_CALL": {
+            "typeId": "3949",
+            "id": "3950"
+        },
+        "HOME_HEALTH": {
+            "typeId": "3951",
+            "id": "3952"
+        },
+        "MENTAL_BPS": {
+            "typeId": "3959",
+            "id": "3954"
+        },
+        "MENTAL_WEEKLY": {
+            "typeId": "3955",
+            "id": "3958"
+        },
+        "FAMILY_THERAPY": {
+            "typeId": "3956",
+            "id": "3958"
+        },
+        "CRISIS": {
+            "typeId": "3957",
+            "id": "3958"
+        },
+        "RESPIRATORY": {
+            "typeId": "3960",
+            "id": "3961"
+        },
+        "GROUP_THERAPY": {
+            "typeId": "3969",
+            "id": "3970"
+        },
+        "PMR_PAIN_CONSULT": {
+            "typeId": "4008",
+            "id": "4010"
+        },
+        "SNF_SUBSEQUENT_VISIT": {
+            "typeId": "4009",
+            "id": "4010"
+        },
+        "PAIN_MANAGEMENT_CONSULT": {
+            "typeId": "4013",
+            "id": "4010"
+        },
+        "READMIT_RTA": {
+            "typeId": "4014",
+            "id": "4010"
+        },
+        "ALF_INITIAL_EVAL": {
+            "typeId": "4015",
+            "id": "4010"
+        },
+        "LTC_SUBSEQUENT": {
+            "typeId": "4016",
+            "id": "4010"
+        },
+        "ALF_SUBSEQUENT": {
+            "typeId": "4017",
+            "id": "4010"
+        },
+        "PHYSICIAN_VISIT": {
+            "typeId": "4018",
+            "id": "4010"
+        }
+    },
+    "PRIVACY_URL": "https://aarista.com/privacy-policy/",
+    "TERMS_URL": "https://aarista.com/terms-and-conditions/",
+    "DEFAULT_DATE_FORMAT": "MM/DD/YYYY",
+    "DEFAULT_TIME_FORMAT": "hh:mm A",
+    "NOTIFICATION_TYPES": {
+        "REGULATORY_NOTIFICATION_TYPE": "51C03020-CF2F-42F0-88F7-9B0C8E05BF91",
+        "WORKFLOW_NOTIFICATION_TYPE": "E79A912C-2CD4-47AC-8003-0A953F27FF90",
+        "EVENT_NOTIFICATION_TYPE": "1A23E40A-7B89-4BFC-A8C3-6532695E5D87",
+        "ADMISSION_NOTIFICATION_TYPE": "3EC16F87-72A5-409B-B6A2-37C85EDEA050",
+        "AWV_NOTIFICATION_TYPE": "F19EC5EF-B11E-41D9-81BF-399F0AA1F022",
+        "CONSULT_NOTIFICATION_TYPE": "BEB3BFC7-2DF3-4988-9F08-1634C51F7CE4",
+        "CCM_NOTIFICATION_TYPE": "5D53D926-F67F-41D8-B85B-8A9F49F159A5",
+        "FOLLOWUP_NOTIFICATION_TYPE": "44E350C4-757A-4F2D-8AD5-8CB7D5B903BD",
+        "OTHER_NOTIFICATION_TYPE": "3B9C904F-EEAB-4686-947B-90ED1CEFEBA5",
+        "PATIENT_SEEN_WITHOUT_NOTES": "00000000-0000-0000-0000-000000000000"
+    },
+    "NOTIFICATION_SUB_TYPES": {
+        "ABNORMAL_VITAL": "487A15FE-6597-4013-A1CB-0DE54E89275B"
+    },
+    "CLINICAL_IMAGES_DOCUMENT_CATEGORY": 3779,
+    "HEADER_MAX_ENCOUNTERS": 3,
+    "HEADER_MAX_ADMISSIONS": 1
+    ,
+    "PREVIOUS_ENCOUNTERS": {
+        "PAGE_SIZE": 5
+    },
+    "PROGRESSNOTE": {
+        "REVIEW_OF_SYSTEM_NONNORMAL_REQUIRED": 1,
+        "PHYSICAL_EXAM_NONNORMAL_REQUIRED": 5
+    },
+    "COMMUNICATIONS": {
+        "PHONENUMBERREFIDS": [16,14,15]
+    },
+    "VITALS": {
+        "BLOOD_PRESSURE": 2707,
+        "SYSTOLIC": 2778,
+        "DIASTOLIC": 2779,
+        "BLOOD_SUGAR": 2708,
+        "HEART_RATE": 2710,
+        "RESPIRATORY": 2711,
+        "TEMPERATURE": 2709,
+        "OXYGEN_SATURATION": 2712,
+        "HEIGHT": 2714,
+        "WEIGHT": 2713,
+        "BMI": 2892,
+        "PAIN_LEVEL": 2715
+    },
+    "HISTORY_TYPE":{
+        "CHIEF_COMPLAINT":1,
+        "HISTORY_OF_PRESENT_ILLNESS":2,
+        "PAST_SURGICAL_HISTORY":3,
+        "FAMILY_HISTORY":4,
+        "SOCIAL_HISTORY":5,
+        "HPI_INTERVAL_HISTORY": 6
+    },
+    "SUPPORT_EMAIL": "support@aarista.com",
+    "MAX_FEEDBACK_ATTACHMENTS": 2,
+    "ROUNDING": {
+        "SORT_TYPE": {
+            "PATIENT_NAME": "1",
+            "PATIENT_LASTNAME": "3",
+            "ROOM_NUMBER": "2"
+        }
+    },
+    "PATIENT_CARE_TYPES": {
+        "LTC": "1568",
+        "SNF": "1569",
+        "ALF": "2891",
+        "OUTPATIENT": "2931",
+        "ILF": "2965",
+        "LTAC": "3361",
+        "GROUPHOME": "3893",
+        "ICF": "3894",
+        "PRTC": "3967" 
+    },
+    "PATIENT_CARE_TYPE_COLORS": {
+        "1568": "#0C2C84",
+        "1569": "#225EA8",
+        "2891": "#1D91C0",
+        "2931": "#41B6C4",
+        "2965": "#7FCDBB",
+        "3361": "#C7E9B4"
+    },
+    "CONSENTS_ROOT": 3794,
+    "CONSENT_METHODS": {
+        "ADD_DOCUMENT": 3895,
+        "VERBAL": 3896,
+        "ELECTRONIC": 3897
+    },
+    "CONSENT_STATUSES": {
+        "CONSENTED": 3900,
+        "HAS_NOT_BEEN_ASKED": 3898,
+        "NOT_ELIGIBLE": 3903,
+        "PENDING": 3899,
+        "REFUSED": 3901,
+        "VERIFIED": 3902
+    },
+    "CONSENT_CATEGORY": {
+        "CCM": 3837
+    },
+    "ACTIVITY_TYPE": {
+        "FREE_TEXT": 3904
+    },
+    "CQM_TYPE": [{
+        "VALUE": 0,
+        "NAME": "CMS",
+        "PERMISSIONS": []
+    }, {
+        "VALUE": 1,
+        "NAME": "Custom",
+        "PERMISSIONS": ["739cae69-e053-4029-af53-62b2cc2023d4"]
+    }],
+    "CQM_PERFORMANCE_TYPE": [{
+        "ID": 1,
+        "VALUE": "Performance Met",
+        "COLOR": "#33d9b3"
+    }, {
+        "ID": 2,
+        "VALUE": "Performance Not Met",
+        "COLOR": "#ed6c02"
+    }, {
+        "ID": 3,
+        "VALUE": "Denominator Exception",
+        "COLOR": "#33d9b3"
+    }],
+    "SCHEDULE_TYPES" : {
+        "a9d2d11d-c898-4e89-9be1-c7508ddfae43": {
+            "COLOR" : "#0066FF"
+        },
+        "b8f1161b-cba6-4513-8ed2-aeae28d834ea": {
+            "COLOR" : "#00BBFF"
+        },
+        "fa7575cc-f5c6-4c6a-a929-6ad181d26c44" : {
+            "COLOR" : "#FF00CC"
+        },
+        "dd773e71-2b4e-4fbe-b580-374c6b34738e" : {
+            "COLOR" : "#CC66FF"
+        },
+        "96d04798-9267-4220-b995-ed0f94e2e46e" : {
+            "COLOR" : "#367517"
+        },
+        "aef20029-f40d-4d31-810a-3ddf70ead1cc" : {
+            "COLOR" : "#00DD00"
+        },
+        "5c34b87c-bd10-4bab-b2bc-8110075c9436" : {
+            "COLOR" : "#FF6347"
+        },
+        "4d446327-d11d-4429-8540-851a0cd09634" : {
+            "COLOR" : "#FF8C00"
+        },
+        "DEFAULT" : {
+            "COLOR" : "#000000"
+        }
+    },
+    "PAGE_PAGINATION_ITEMS_LIMIT": 20,
+    "TAXONOMY_CODES": {
+        "CARDIOLOGY": "207RC0000X",
+        "NEPHROLOGY": "207RN0300X",
+        "WOUND_CARE": "163WW0000X",
+        "PSYCH": "2084P0800X"
+    },    
+    "MAX_DIRECT_MESSAGING_ATTACHMENTS": 5,
+    "MAX_SIZE_DIRECT_MESSAGING_ATTACHMENT": 10,
+    "MAX_SIZE_DOCUMENT_ATTACHMENT": 25,
+    "IMPORT_PATIENT_TEMPLATE": "/templates/Aarista Mass Patient Import.xlsx",
+    "PrimaryCare_PHYSICIANSERVICESTYPE": 3508,
+    "CACHE_DURATION": 28800000,
+    "SIGNALR_TIMEOUT": 180000,
+    "RELATIONSHIP_TO_PATIENT_SELF_REF_ID": 95,
+    "INSURANCE_ADDRESS_TYPE": {
+        "CLAIMS_PROCESSING": 1368
+    },
+    "MAX_PERSON_PHOTO_SIZE_MB": 5,
+    "IMPORT_ACO_PATIENT_TEMPLATE": "/templates/VBC Import Template.xlsx"
+}

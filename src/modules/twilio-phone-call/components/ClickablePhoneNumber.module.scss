@@ -1,0 +1,75 @@
+@import 'scss/colors';
+
+// Base styles shared by all variants
+.clickablePhoneNumber {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  border: none;
+  background: transparent;
+  font-size: inherit;
+  font-family: inherit;
+  cursor: pointer;
+  transition: all 0.15s ease;
+
+  &:focus {
+    outline: none;
+  }
+}
+
+// Default variant - original button style with icon
+.default {
+  gap: 6px;
+  padding: 4px 8px;
+  border-radius: 6px;
+  color: $main-active-primary;
+
+  &:hover:not(:disabled) {
+    background: rgba($main-active-primary, 0.1);
+    color: darken($main-active-primary, 10%);
+  }
+
+  &:focus {
+    box-shadow: 0 0 0 2px rgba($main-active-primary, 0.3);
+  }
+
+  &:active:not(:disabled) {
+    transform: scale(0.98);
+  }
+
+  &.disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+    color: $label;
+
+    &:hover {
+      background: transparent;
+    }
+  }
+}
+
+// Link variant - matches original span style in Calls component
+.link {
+  padding: 0;
+  text-decoration: underline;
+  color: #00E;
+  background: transparent;
+
+  &:hover:not(:disabled) {
+    color: darken(#00E, 10%);
+  }
+
+  &.disabled {
+    color: #999;
+    cursor: not-allowed;
+    text-decoration: underline;
+  }
+}
+
+.icon {
+  flex-shrink: 0;
+}
+
+.text {
+  white-space: nowrap;
+}

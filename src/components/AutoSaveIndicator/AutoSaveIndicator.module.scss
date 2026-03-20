@@ -1,0 +1,32 @@
+.autoSaveIndicator {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.successIndicator {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.errorIndicator {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.savingText {
+    font-size: 12px;
+    color: #6b7a99;
+}
+
+.savedText {
+    font-size: 12px;
+    color: #22c55e;
+}
+
+.errorText {
+    font-size: 12px;
+    color: #ef4444;
+}

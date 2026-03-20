@@ -1,0 +1,13 @@
+export const STATUS_OK: number = 200;
+export const STATUS_CREATED: number = 201;
+export const STATUS_ACCEPTED: number = 202;
+export const STATUS_MOVED_PERMANENTLY: number = 301;
+export const STATUS_NOT_MODIFIED: number = 304;
+export const STATUS_PERMANENT_REDIRECT : number = 308;
+export const STATUS_BAD_REQUEST: number = 400;
+export const STATUS_UNAUTHORIZED : number = 401;
+export const STATUS_FORBIDDEN: number = 403;
+export const STATUS_NOT_FOUND: number = 404;
+export const STATUS_METHOD_NOT_ALLOWED: number = 405;
+export const STATUS_UNPROCCESABLE_ENTITY: number = 422;
+export const STATUS_INTERNAL_SERVER_ERROR: number = 500;
